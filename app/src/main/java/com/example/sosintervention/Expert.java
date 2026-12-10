@@ -11,7 +11,7 @@ public class Expert {
     private boolean estDisponible;
     private int iconeResId;
 
-    // 1. Constructeur
+    // Constructeur
     public Expert ( String nom,String specialite, double tarifHoraire,
         String telephone, String email, double latitude,
         double longitude, boolean estDisponible, int iconeResId) {

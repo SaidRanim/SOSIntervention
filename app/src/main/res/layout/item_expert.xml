@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="12dp"
+    android:gravity="center_vertical">
+    <ImageView
+        android:id="@+id/imgExpert"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:src="@drawable/iconexpert"
+        android:contentDescription="Icone expert"
+        android:layout_marginEnd="12dp"/>
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/txtNom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ahmed Ben Ali"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:textColor="#000000"/>
+        <TextView
+            android:id="@+id/txtSpecialite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Plombier"
+            android:textSize="14sp"/>
+        <TextView
+            android:id="@+id/txtTarif"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="35 DT/h"
+            android:textSize="14sp"/>
+        <TextView
+            android:id="@+id/txtDisponibilite"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="● Disponible"
+            android:textColor="#008000"
+            android:textSize="14sp"/>
+
+
+    </LinearLayout>
+</LinearLayout>

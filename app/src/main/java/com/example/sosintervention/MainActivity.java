@@ -9,14 +9,31 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import java.util.ArrayList;import java.util.ArrayList;
 import java.util.ArrayList;
+import android.os.Bundle;
+import android.widget.ListView;
+import android.widget.CheckBox;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+import android.content.Intent;
 public class MainActivity extends AppCompatActivity {
     private ArrayList<Expert> listeExperts;
+    private ArrayList<Expert> listeAffichee;
+
+    private ListView lvExperts;
+    private CheckBox chkDisponibles;
+
+    private ExpertAdapter adapter;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
+        lvExperts = findViewById(R.id.lvExperts);
+        chkDisponibles = findViewById(R.id.chkDisponibles);
         listeExperts = new ArrayList<>();
 
         listeExperts.add(new Expert("Ahmed Ben Ali", "Plombier",
@@ -62,12 +79,47 @@ public class MainActivity extends AppCompatActivity {
         listeExperts.add(new Expert("Omar Ben Amor", "Plombier",
                 70, "20000012", "omar@example.com",
                 36.473, 10.758, false, android.R.drawable.ic_menu_manage));
+        listeAffichee = new ArrayList<>(listeExperts);
+        adapter = new ExpertAdapter(this, listeAffichee);
+        lvExperts.setAdapter(adapter);
+        chkDisponibles.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            lvExperts.setOnItemClickListener((parent, view, position, id) -> {
 
+                Expert expert = adapter.getItem(position);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+                Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+
+                intent.putExtra("SR_NOM", expert.getNom());
+                intent.putExtra("SR_SPECIALITE", expert.getSpecialite());
+                intent.putExtra("SR_TARIF", expert.getTarifHoraire());
+                intent.putExtra("SR_TELEPHONE", expert.getTelephone());
+                intent.putExtra("SR_EMAIL", expert.getEmail());
+                intent.putExtra("SR_DISPONIBLE", expert.isEstDisponible());
+                intent.putExtra("SR_ICONE", expert.getIconeResId());
+
+                intent.putExtra("SR_POSITION", position);
+                intent.putExtra("SR_TOTAL", adapter.getCount());
+
+                // les coordonnées GPS
+                intent.putExtra("SR_LATITUDE", expert.getLatitude());
+                intent.putExtra("SR_LONGITUDE", expert.getLongitude());
+
+                startActivity(intent);
+            });
+
+            listeAffichee.clear();
+
+            for (Expert expert : listeExperts) {
+
+                if (!isChecked || expert.isEstDisponible()) {
+                    listeAffichee.add(expert);
+                }
+            }
+
+            adapter.notifyDataSetChanged();
         });
+
+
+
     }
 }
